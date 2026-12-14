@@ -16,84 +16,128 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121214);--ink:light-dark(#17171b,#f2f2f4);--mut:light-dark(#5d5d66,#a7a7b0);--card:light-dark(#f5f3f0,#1d1d21);--acc:#e8432e;--deep:light-dark(#17171b,#0a0a0c);--ok:light-dark(#0b7a4b,#3ccf8e);--line:light-dark(#e4e1dc,#2c2c31)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121214);--ink:light-dark(#17171b,#f2f2f4);--mut:light-dark(#5d5d66,#a7a7b0);--card:light-dark(#f6f4f1,#1d1d21);--pic:light-dark(#fff,#fff);--acc:#e8432e;--deep:#17171b;--ok:light-dark(#0b7a4b,#3ccf8e);--okbg:light-dark(#e3f5ec,#123526);--line:light-dark(#e4e1dc,#2c2c31)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
+.tick{background:var(--acc);color:#fff;font:600 14px Inter,sans-serif;overflow:hidden;white-space:nowrap}
+.tick div{display:inline-block;padding:8px 0;animation:mq 28s linear infinite}
+.tick span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
 .top{background:var(--deep);color:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.logo{font:800 22px Archivo,sans-serif;display:flex;align-items:center;gap:10px}
-.logo i{width:34px;height:34px;border-radius:9px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:18px}
-.top small{color:#c9c9cf;font-size:13px}
-.hero{background:var(--acc);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:40px}
-.hero h1{font-size:clamp(34px,6vw,52px);font-weight:800}
-.hero p{font-size:17px;max-width:34em;margin:14px 0 22px;color:#fff3f0}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#17171b;font-weight:700;text-decoration:none}
-.cta:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid #17171b;outline-offset:2px}
-.heroart{width:100%;height:auto;max-height:300px}
-@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.heroart{max-height:190px}}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.logo{font:800 22px Archivo,sans-serif;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:20px}
+.sh{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#25d366;color:#08311a;font-weight:700;text-decoration:none;font-size:15px}
 </style>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
 <header class="top"><div class="wrap">
-  <div class="logo"><i>!</i>Pilas con la Oferta</div>
-  <small>Las mejores ofertas de Colombia, todos los días</small>
+  <a class="logo" href="#"><i>!</i>Pilas con la Oferta</a>
+  <a class="sh" id="share1" href="#" target="_blank" rel="noopener">Compartir</a>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <div>
-    <h1>Regalos de Navidad con hasta 50% de descuento</h1>
-    <p>Elegimos los productos más vendidos y mejor calificados, con cuotas sin interés. Tú compras seguro en Mercado Libre, con su garantía y envío.</p>
-    <a class="cta" href="#ofertas">Ver las ofertas de hoy</a>
+<style>
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;padding-block:38px 46px;position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,5.6vw,54px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:17px;max-width:32em;margin:14px 0 20px;color:#cfcfd6}
+.cd{display:flex;gap:10px;margin:0 0 22px;flex-wrap:wrap}
+.cd div{background:#26262c;border-radius:12px;padding:8px 12px;text-align:center;min-width:66px}
+.cd b{display:block;font:800 28px Archivo,sans-serif}
+.cd small{font-size:12px;color:#b5b5bd}
+.cdl{font-size:14px;color:#cfcfd6;margin:0 0 8px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+.day{background:#fff;color:#17171b;border-radius:22px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;box-shadow:0 20px 60px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+.day .ph{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.day img,.day svg{width:100%;height:100%;object-fit:contain}
+.day .lab{display:inline-block;background:var(--acc);color:#fff;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:6px;margin-bottom:8px}
+.day h3{font:600 17px/1.3 Inter,sans-serif;margin-bottom:8px}
+.day .pr{font:800 30px Archivo,sans-serif}
+.day .old{color:#6b6b73;text-decoration:line-through;font-size:14px}
+.day .sv{display:inline-block;margin:6px 0 12px;background:#e3f5ec;color:#0b7a4b;font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px}
+.day .btn{min-height:46px}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(520px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.day{transform:none}}
+</style>
+<section class="hero">
+  <div class="snow" id="snow"></div>
+  <div class="wrap">
+    <div>
+      <h1>Regalos de Navidad con <em>hasta 50% OFF</em></h1>
+      <p>Productos muy vendidos y bien calificados, con cuotas sin interés y envío gratis. Compras seguro en Mercado Libre.</p>
+      <p class="cdl" id="cdl">Faltan para Navidad</p>
+      <div class="cd" id="cd"></div>
+      <a class="cta" href="#ofertas">Ver todas las ofertas</a>
+    </div>
+    <div class="day" id="day"></div>
   </div>
-  <svg class="heroart" viewBox="0 0 420 300" role="img" aria-label="Regalos y bolsa de compras">
-    <rect x="40" y="120" width="150" height="150" rx="10" fill="#17171b"/>
-    <rect x="40" y="105" width="150" height="34" rx="8" fill="#2a2a30"/>
-    <rect x="104" y="105" width="22" height="165" fill="#ffd2c8"/>
-    <path d="M115 105c-30-40-62-20-44-2 10 9 44 2 44 2zm0 0c30-40 62-20 44-2-10 9-44 2-44 2z" fill="#ffd2c8"/>
-    <rect x="215" y="70" width="160" height="200" rx="14" fill="#fff"/>
-    <path d="M255 70v-14a40 40 0 0 1 80 0v14" fill="none" stroke="#fff" stroke-width="10"/>
-    <text x="295" y="180" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="64" fill="#e8432e">-50%</text>
-    <text x="295" y="215" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="16" fill="#17171b">ofertas de diciembre</text>
-    <circle cx="370" cy="60" r="8" fill="#fff"/><circle cx="25" cy="80" r="6" fill="#fff"/><circle cx="200" cy="40" r="5" fill="#fff"/>
-  </svg>
-</div></section>
+</section>
 
 <style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bud{padding-block:30px 6px}
+.bud h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:14px}
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.bt b{font-size:clamp(17px,2.4vw,22px)}
+.bt{border:0;border-radius:16px;padding:18px;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);min-height:44px;transition:transform .15s}
+.bt:hover{transform:translateY(-3px)}
+.bt b{display:block;font:800 22px Archivo,sans-serif}
+.bt small{color:var(--mut);font-size:14px}
+.bt[aria-pressed=true]{background:var(--acc);color:#fff}.bt[aria-pressed=true] small{color:#ffe1db}
+</style>
+<section class="wrap bud">
+  <h2>Regalos según tu presupuesto</h2>
+  <div class="bg" id="bud"></div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:22px}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
-.bar input{flex:1 1 220px;font:16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.bar input,.bar select{font:16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.bar input{flex:1 1 220px}
 .chips{display:flex;gap:8px;overflow-x:auto}
-.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <nav class="bar" id="ofertas"><div class="wrap">
   <input id="q" type="search" placeholder="Buscar: audífonos, freidora, PS5…" aria-label="Buscar productos">
   <div class="chips scroll" id="chips"></div>
+  <select id="ord" aria-label="Ordenar">
+    <option value="d">Mayor descuento</option>
+    <option value="p">Menor precio</option>
+    <option value="P">Mayor precio</option>
+    <option value="r">Mejor calificados</option>
+  </select>
 </div></nav>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-block:26px}
-.card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.pic{position:relative;background:light-dark(#fff,#26262b);aspect-ratio:4/3;display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-block:22px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.14)}
+.pic{position:relative;background:var(--pic);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.pic img{width:80%;height:80%;object-fit:contain;transition:transform .3s}
+.card:hover .pic img{transform:scale(1.06)}
 .pic svg{width:68%;height:auto}
-.pic img{width:82%;height:82%;object-fit:contain}
-.tag{position:absolute;top:12px;left:12px;background:var(--acc);color:#fff;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:6px}
-.tag.hot{background:#17171b}
-.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{position:absolute;top:12px;left:12px;background:var(--acc);color:#fff;font:700 14px Inter,sans-serif;padding:4px 10px;border-radius:7px}
+.cup{position:absolute;top:12px;right:12px;background:#17171b;color:#fff;font:600 12px Inter,sans-serif;padding:4px 9px;border-radius:7px}
+.body{padding:16px;display:flex;flex-direction:column;gap:5px;flex:1}
 .body h3{font:600 16px/1.35 Inter,sans-serif}
-.rate{font-size:13px;color:var(--mut)}
+.st{font-size:13px;color:var(--mut)}.st b{color:#f2a900;letter-spacing:1px}
 .old{font-size:14px;color:var(--mut);text-decoration:line-through}
-.price{font:800 26px Archivo,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.off{font:700 13px Inter,sans-serif;color:var(--ok)}
+.price{font:800 26px Archivo,sans-serif}
+.sv{align-self:flex-start;background:var(--okbg);color:var(--ok);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
 .cuo{font-size:14px;color:var(--ok)}
 .btn{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
 .btn:hover{filter:brightness(.93)}
@@ -101,31 +145,42 @@ a{color:inherit}
 .note{font-size:13px;color:var(--mut);margin:0}
 </style>
 <main class="wrap">
-  <p class="note" style="padding-top:18px">Precios del 14 de diciembre de 2026. Pueden cambiar: el precio final es el que ves en Mercado Libre.</p>
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>No encontramos ese producto. Prueba con otra palabra.</p>
+  <p class="empty" id="empty" hidden>No hay productos con ese filtro. Prueba otro.</p>
+  <p class="note" id="note"></p>
 </main>
 
 <style>
-.why{background:var(--deep);color:#fff;margin-top:20px}
+.why{background:var(--deep);color:#fff;margin-top:34px}
 .why .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;padding-block:44px}
 .why h3{font-size:22px;margin-bottom:6px}
 .why p{margin:0;color:#c9c9cf}
 .why b{color:var(--acc);font:800 34px Archivo,sans-serif;display:block}
-footer{padding:26px 0 40px;font-size:14px;color:var(--mut)}
+.shr{background:var(--acc);color:#fff;text-align:center}
+.shr .wrap{padding-block:40px}
+.shr h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.shr p{margin:0 0 20px;color:#ffe1db}
+footer{padding:26px 0 90px;font-size:14px;color:var(--mut)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:9;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.08)}}
 </style>
 <section class="why"><div class="wrap">
   <div><b>1</b><h3>Compra protegida</h3><p>Pagas dentro de Mercado Libre, con Compra Protegida y devoluciones.</p></div>
-  <div><b>2</b><h3>Solo lo mejor calificado</h3><p>Elegimos productos con muchas ventas y buenas reseñas.</p></div>
-  <div><b>3</b><h3>Ofertas nuevas cada día</h3><p>Vuelve a esta página: la actualizamos con los mejores descuentos.</p></div>
+  <div><b>2</b><h3>Solo lo mejor calificado</h3><p>Productos con muchas ventas y buenas opiniones de compradores.</p></div>
+  <div><b>3</b><h3>Ofertas nuevas cada semana</h3><p>Vuelve seguido: actualizamos la tienda con los mejores descuentos.</p></div>
+</div></section>
+<section class="shr"><div class="wrap">
+  <h2>¿Conoces a alguien buscando regalo?</h2>
+  <p>Mándale esta página por WhatsApp y ayúdale a ahorrar esta Navidad.</p>
+  <a class="sh" id="share2" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
 </div></section>
 <footer><div class="wrap">
-  Pilas con la Oferta es una página independiente que recomienda productos. Como afiliado de Mercado Libre recibo una comisión cuando compras desde estos enlaces, sin costo extra para ti.
+  Pilas con la Oferta es una página independiente que recomienda productos. Como afiliado de Mercado Libre recibo una comisión cuando compras desde estos enlaces, sin costo extra para ti. Los precios pueden cambiar: el precio final es el que ves en Mercado Libre.
 </div></footer>
+<a class="fab" id="share3" href="#" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg></a>
 
 <script>
 {
-// ====== PRODUCTOS: cambia "link" por tu link de afiliado ======
 const LISTA="https://mercadolibre.com/sec/22ma7NP";
 const P=[
  {n:"Audífonos inalámbricos Sony WF-C510 TWS Negros",c:"Tecnología",a:"buds",img:"https://http2.mlstatic.com/D_Q_NP_2X_706504-MLA96129418043_102025-AB.webp",p:169900,o:339900,cu:"3 cuotas de $56.633 sin interés",r:"4.8 (19.294 opiniones)",x:"10% OFF extra con cupón",link:""},
@@ -154,27 +209,70 @@ const ART={
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const cop=v=>"$ "+v.toLocaleString("es-CO");
 const url=x=>x.link||LISTA;
+const off=x=>x.o?Math.round((1-x.p/x.o)*100):0;
+const rat=x=>parseFloat(String(x.r||"0").replace(",","."))||0;
+const pic=x=>x.img?`<img src="${esc(x.img)}" alt="${esc(x.n)}" data-a="${esc(x.a)}">`:(ART[x.a]||"");
+const fix=root=>root.querySelectorAll("img[data-a]").forEach(im=>{const f=()=>{im.outerHTML=ART[im.dataset.a]||""};if(im.complete&&!im.naturalWidth)f();else im.addEventListener("error",f)});
+
+// Compartir por WhatsApp
+const SITE="https://dhcomerciodg07-alt.github.io/pilasconlaoferta/";
+const wa="https://wa.me/?text="+encodeURIComponent("🎁 Mira estas ofertas de Navidad con hasta 50% OFF y cuotas sin interés: "+SITE);
+["share1","share2","share3"].forEach(id=>document.getElementById(id).href=wa);
+
+// Cinta animada
+const tx=["Envío gratis en estos productos","Cuotas sin interés","Compra protegida por Mercado Libre","Ofertas de Navidad","Cupones de descuento extra"].map(t=>`<span>${t}</span><span>•</span>`).join("");
+document.getElementById("tk").innerHTML=tx+tx;
+
+// Nieve
+document.getElementById("snow").innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%9}s;animation-delay:-${(i*13)%10}s;transform:scale(${.5+(i%4)*.3})"></i>`).join("");
+
+// Cuenta regresiva a Navidad
+const cd=document.getElementById("cd"),cdl=document.getElementById("cdl");
+function tickCd(){
+ const now=new Date(),y=now.getMonth()===11&&now.getDate()>25?now.getFullYear()+1:now.getFullYear();
+ let ms=new Date(y,11,25,0,0,0)-now;
+ if(ms<=0){cd.hidden=true;cdl.textContent="¡Feliz Navidad! Ofertas de fin de año";return}
+ const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+ cd.innerHTML=[[d,"días"],[h,"horas"],[m,"min"],[s,"seg"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`).join("");
+}
+tickCd();setInterval(tickCd,1000);
+
+// Oferta del día: rota cada día entre las de mayor descuento
+const top=[...P].filter(x=>x.o).sort((a,b)=>off(b)-off(a)).slice(0,4);
+const D=top[Math.floor(Date.now()/864e5)%top.length];
+const day=document.getElementById("day");
+day.innerHTML=`<div class="ph">${pic(D)}</div><div><span class="lab">Oferta del día · -${off(D)}%</span><h3>${esc(D.n)}</h3><div class="old">${cop(D.o)}</div><div class="pr">${cop(D.p)}</div><span class="sv">Ahorras ${cop(D.o-D.p)}</span><a class="btn" href="${esc(url(D))}" target="_blank" rel="noopener">Ver oferta</a></div>`;
+fix(day);
+
+// Presupuesto
+const B=[["Todo","Todos los precios",0,1e12],["Menos de $300.000","Detalles y regalos",0,3e5],["$300.000 a $1.000.000","Regalos especiales",3e5,1e6],["Más de $1.000.000","Para consentir en grande",1e6,1e12]];
+let bi=0,cat="Todo";
+const bud=document.getElementById("bud");
+function drawBud(){bud.innerHTML=B.map((b,i)=>`<button class="bt" aria-pressed="${i===bi}" data-i="${i}"><b>${b[0]}</b><small>${b[1]}</small></button>`).join("")}
+bud.addEventListener("click",e=>{const b=e.target.closest(".bt");if(!b)return;bi=+b.dataset.i;drawBud();draw();document.getElementById("ofertas").scrollIntoView({behavior:"smooth"})});
+
 const cats=["Todo",...new Set(P.map(x=>x.c))];
-let cat="Todo";
-const chips=document.getElementById("chips"),grid=document.getElementById("grid"),q=document.getElementById("q"),empty=document.getElementById("empty");
+const chips=document.getElementById("chips"),grid=document.getElementById("grid"),q=document.getElementById("q"),empty=document.getElementById("empty"),ord=document.getElementById("ord");
 function drawChips(){chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
 function draw(){
- const s=q.value.trim().toLowerCase();
- const L=P.filter(x=>(cat==="Todo"||x.c===cat)&&(!s||(x.n+" "+x.c).toLowerCase().includes(s)));
- grid.innerHTML=L.map(x=>{
-  const off=x.o?Math.round((1-x.p/x.o)*100):0;
-  return `<article class="card"><div class="pic">${off?`<span class="tag">-${off}%</span>`:x.t?`<span class="tag hot">${esc(x.t)}</span>`:""}${x.img?`<img src="${esc(x.img)}" alt="${esc(x.n)}" data-a="${esc(x.a)}">`:(ART[x.a]||"")}</div>
-  <div class="body"><h3>${esc(x.n)}</h3>${x.r?`<div class="rate">★ ${esc(x.r)}</div>`:""}
+ const s=q.value.trim().toLowerCase(),[, ,lo,hi]=B[bi];
+ const L=P.filter(x=>(cat==="Todo"||x.c===cat)&&(!s||(x.n+" "+x.c).toLowerCase().includes(s))&&(x.p||0)>=lo&&(x.p||0)<hi);
+ const o=ord.value;
+ L.sort((a,b)=>o==="p"?a.p-b.p:o==="P"?b.p-a.p:o==="r"?rat(b)-rat(a):off(b)-off(a));
+ grid.innerHTML=L.map(x=>{const f=off(x);
+  return `<article class="card"><div class="pic">${f?`<span class="tag">-${f}%</span>`:""}${x.x?`<span class="cup">+ cupón</span>`:""}${pic(x)}</div>
+  <div class="body"><h3>${esc(x.n)}</h3>${x.r?`<div class="st"><b>★</b> ${esc(x.r)}</div>`:""}
   ${x.o?`<div class="old">${cop(x.o)}</div>`:""}
-  ${x.p?`<div class="price">${cop(x.p)}${off?`<span class="off">${off}% OFF</span>`:""}</div>`:`<div class="rate">Mira el precio de hoy en Mercado Libre</div>`}
-  ${x.cu?`<div class="cuo">${esc(x.cu)}</div>`:""}${x.x?`<div class="rate">${esc(x.x)}</div>`:""}
+  ${x.p?`<div class="price">${cop(x.p)}</div>`:""}
+  ${x.o?`<span class="sv">Ahorras ${cop(x.o-x.p)}</span>`:""}
+  ${x.cu?`<div class="cuo">${esc(x.cu)}</div>`:""}${x.x?`<div class="st">${esc(x.x)}</div>`:""}
   <a class="btn" href="${esc(url(x))}" target="_blank" rel="noopener">Ver oferta en Mercado Libre</a></div></article>`}).join("");
- empty.hidden=L.length>0;
- grid.querySelectorAll("img").forEach(im=>{const f=()=>{im.outerHTML=ART[im.dataset.a]||""};if(im.complete&&!im.naturalWidth)f();else im.addEventListener("error",f)});
+ empty.hidden=L.length>0;fix(grid);
 }
+document.getElementById("note").textContent="Precios revisados el 14 de diciembre de 2026. Pueden cambiar: el precio final es el que ves en Mercado Libre.";
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;drawChips();draw()});
-q.addEventListener("input",draw);
-drawChips();draw();
+q.addEventListener("input",draw);ord.addEventListener("change",draw);
+drawBud();drawChips();draw();
 }
 </script>
 </body>
